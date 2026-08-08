@@ -46,8 +46,8 @@ All three are generated from the same prompt; behavior is identical. The free Ge
 **1. Clone and enter the repo**
 
 ```bash
-git clone https://github.com/kumarkalra22-lab/auto-apply-claude.git
-cd auto-apply-claude
+git clone https://github.com/kumarkalra22-lab/auto-apply-jobs.git
+cd auto-apply-jobs
 ```
 
 **2. Hook up your agent CLI + the Playwright MCP**
