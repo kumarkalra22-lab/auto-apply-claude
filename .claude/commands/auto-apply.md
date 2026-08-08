@@ -5,7 +5,7 @@ argument-hint: "[linkedin|indeed] [--search \"keywords\"] [--careers Company1, C
 
 # Auto-Apply
 
-Search job boards and apply to matching roles using the Playwright MCP browser (`mcp__playwright__*` tools — this workflow is the explicit exception to the /browse rule). All config lives in `auto_apply/`.
+Search job boards and apply to matching roles using the Playwright MCP browser (the `playwright` MCP server's `browser_*` tools). All config lives in `auto_apply/`.
 
 Arguments given: "$ARGUMENTS"
 

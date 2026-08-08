@@ -1,8 +1,18 @@
-# Auto-Apply for Claude Code
+# Auto-Apply (Claude Code · Gemini CLI · Codex CLI)
 
-A `/auto-apply` slash command for [Claude Code](https://claude.com/claude-code) that searches job boards (LinkedIn, Indeed), matches each job to the right resume, fills out the application — preferring the company's own careers site over board-native quick-apply — and asks for your approval before every submit.
+An `/auto-apply` slash command for AI coding agents that searches job boards (LinkedIn, Indeed), matches each job to the right resume, fills out the application — preferring the company's own careers site over board-native quick-apply — and asks for your approval before every submit.
 
-Everything is driven by plain JSON config files. No server, no accounts, no scraping API: Claude drives a real browser through the [Playwright MCP](https://github.com/microsoft/playwright-mcp), and you stay in the loop for logins, verification codes, and the final Submit click.
+Everything is driven by plain JSON config files. No server, no accounts, no scraping API: the agent drives a real browser through the [Playwright MCP](https://github.com/microsoft/playwright-mcp), and you stay in the loop for logins, verification codes, and the final Submit click.
+
+**No Claude subscription? No problem.** The same workflow ships in three agent-CLI formats — pick whichever you have access to:
+
+| Agent CLI | Cost | Command file in this repo |
+|---|---|---|
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | **Free** with a personal Google account (daily request limits apply) | `.gemini/commands/auto-apply.toml` |
+| [Claude Code](https://claude.com/claude-code) | Claude Pro/Max subscription or API key | `.claude/commands/auto-apply.md` |
+| [Codex CLI](https://github.com/openai/codex) | ChatGPT Plus/Pro subscription or API key | `codex/prompts/auto-apply.md` |
+
+All three are generated from the same prompt; behavior is identical. The free Gemini tier is enough for a few applications per day — this workflow makes many browser-tool calls per application, so keep `max_applications_per_run` low there.
 
 ## How it works
 
@@ -27,7 +37,7 @@ Everything is driven by plain JSON config files. No server, no accounts, no scra
 
 ## Requirements
 
-- [Claude Code](https://claude.com/claude-code) (CLI or desktop app)
+- One of: [Claude Code](https://claude.com/claude-code), [Gemini CLI](https://github.com/google-gemini/gemini-cli), or [Codex CLI](https://github.com/openai/codex)
 - Node.js (for the Playwright MCP)
 - Python 3.9+ (for the resume matcher — no packages needed)
 
@@ -40,13 +50,48 @@ git clone https://github.com/kumarkalra22-lab/auto-apply-claude.git
 cd auto-apply-claude
 ```
 
-**2. Add the Playwright MCP to Claude Code**
+**2. Hook up your agent CLI + the Playwright MCP**
+
+<details>
+<summary><b>Claude Code</b></summary>
 
 ```bash
 claude mcp add playwright -- npx '@playwright/mcp@latest'
 ```
 
-> Tip: run it with a persistent profile so logins survive between runs (this is the default for `@playwright/mcp`). The first run will prompt you to sign in to LinkedIn/Indeed once, in a visible browser window.
+The `/auto-apply` command is picked up automatically from `.claude/commands/`. Run `claude` inside the repo.
+</details>
+
+<details>
+<summary><b>Gemini CLI (free)</b></summary>
+
+```bash
+npm install -g @google/gemini-cli
+```
+
+Nothing else to configure: this repo ships `.gemini/settings.json` (registers the Playwright MCP) and `.gemini/commands/auto-apply.toml` (the `/auto-apply` command). Run `gemini` inside the repo and sign in with your Google account when prompted.
+</details>
+
+<details>
+<summary><b>Codex CLI</b></summary>
+
+```bash
+npm install -g @openai/codex
+mkdir -p ~/.codex/prompts && cp codex/prompts/auto-apply.md ~/.codex/prompts/
+```
+
+Then register the Playwright MCP in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest"]
+```
+
+Run `codex` inside the repo.
+</details>
+
+> Tip: the Playwright MCP uses a persistent browser profile by default, so board logins survive between runs. The first run will prompt you to sign in to LinkedIn/Indeed once, in a visible browser window.
 
 **3. Fill in your details** (the command refuses to run while any required field says `TODO`):
 
@@ -68,13 +113,7 @@ python3 auto_apply/scripts/match_resume.py "Senior Software Engineer, Payments"
 
 You should see your resume JSON, not `NO_MATCH`.
 
-**6. Run it**
-
-```bash
-claude
-```
-
-then inside Claude Code:
+**6. Run it** — start your agent CLI (`claude`, `gemini`, or `codex`) inside the repo, then:
 
 ```
 /auto-apply linkedin only 1 job
@@ -93,11 +132,11 @@ then inside Claude Code:
 
 ## Key behaviors worth knowing
 
-- **Submit gate.** With `"auto_submit": false` (the default, recommended), Claude shows you a summary — company, title, resume used, adapted answers — and waits for your explicit OK before clicking Submit. Set it to `true` only once you fully trust your config.
+- **Submit gate.** With `"auto_submit": false` (the default, recommended), the agent shows you a summary — company, title, resume used, adapted answers — and waits for your explicit OK before clicking Submit. Set it to `true` only once you fully trust your config.
 - **Company site first.** Recruiters weight direct applications higher, and full ATS forms carry your real resume. Easy Apply is the last resort, not the default.
 - **Honest screening answers.** Work authorization, sponsorship, years of experience, conflict-of-interest questions — answered from `profile.json` or asked to you live. If the honest answer disqualifies, it answers honestly.
 - **Dedup log.** Every outcome (submitted / skipped / failed) is appended to `auto_apply/applications.jsonl` with both the board URL and the company-site URL, so the same job found on either surface won't be applied to twice.
-- **Human handoffs.** Logins, email verification codes, CAPTCHAs, and ATS account creation are yours — Claude pauses and asks. Expect to be nearby during a run.
+- **Human handoffs.** Logins, email verification codes, CAPTCHAs, and ATS account creation are yours — the agent pauses and asks. Expect to be nearby during a run.
 
 ## Privacy
 
@@ -110,7 +149,10 @@ This tool automates *your* browser filling *your* applications, one at a time, w
 ## Repo layout
 
 ```
-.claude/commands/auto-apply.md   ← the slash command (the whole workflow lives here)
+.claude/commands/auto-apply.md   ← the workflow, as a Claude Code slash command
+.gemini/commands/auto-apply.toml ← same workflow for Gemini CLI (free tier)
+.gemini/settings.json            ← registers the Playwright MCP for Gemini CLI
+codex/prompts/auto-apply.md      ← same workflow for Codex CLI (copy to ~/.codex/prompts/)
 auto_apply/
   profile.json                   ← who you are
   resumes.json                   ← resume PDFs + matching keywords
