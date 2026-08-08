@@ -1,0 +1,25 @@
+{
+  "_readme": "Target companies for /auto-apply. Add a company by adding an entry with name + careers URL.",
+  "companies": [
+    { "name": "Anthropic", "careers_url": "https://www.anthropic.com/careers" },
+    { "name": "OpenAI", "careers_url": "https://openai.com/careers" },
+    { "name": "Meta", "careers_url": "https://www.metacareers.com/jobs" },
+    { "name": "Google", "careers_url": "https://careers.google.com/jobs" },
+    { "name": "Apple", "careers_url": "https://jobs.apple.com/en-us/search" },
+    { "name": "Microsoft", "careers_url": "https://careers.microsoft.com/v2/global/en/search" },
+    { "name": "Netflix", "careers_url": "https://explore.jobs.netflix.net/careers" },
+    { "name": "Stripe", "careers_url": "https://stripe.com/jobs/search" },
+    { "name": "Figma", "careers_url": "https://www.figma.com/careers/" },
+    { "name": "Gamma", "careers_url": "https://gamma.app/careers" },
+    { "name": "Notion", "careers_url": "https://www.notion.com/careers" },
+    { "name": "Vercel", "careers_url": "https://vercel.com/careers" },
+    { "name": "Coinbase", "careers_url": "https://www.coinbase.com/careers/positions" },
+    { "name": "Airbnb", "careers_url": "https://careers.airbnb.com/positions/" },
+    { "name": "Pinterest", "careers_url": "https://www.pinterestcareers.com/jobs/" },
+    { "name": "Databricks", "careers_url": "https://www.databricks.com/company/careers/open-positions" },
+    { "name": "Robinhood", "careers_url": "https://careers.robinhood.com/" },
+    { "name": "Lyft", "careers_url": "https://www.lyft.com/careers" },
+    { "name": "Dropbox", "careers_url": "https://jobs.dropbox.com/all-jobs" },
+    { "name": "Salesforce", "careers_url": "https://careers.salesforce.com/en/jobs/" }
+  ]
+}

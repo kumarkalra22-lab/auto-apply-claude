@@ -1,0 +1,42 @@
+{
+  "_readme": "Your applicant identity. Replace every TODO before running — /auto-apply refuses to run while any required field still says TODO. Include street address & zip: many ATS forms (Greenhouse, UltiPro) require them.",
+  "first_name": "TODO",
+  "last_name": "TODO",
+  "email": "TODO@example.com",
+  "phone": "TODO e.g. +1-555-555-5555",
+  "address_1": "TODO street address, e.g. 123 Main St",
+  "city": "TODO",
+  "us_state": "TODO e.g. Texas",
+  "postal_code": "TODO e.g. 75001",
+  "country": "United States",
+  "education": [
+    {
+      "degree": "TODO e.g. Bachelor of Science",
+      "field_of_study": "TODO e.g. Computer Science",
+      "school": "TODO school name, city/country",
+      "start_year": 2010,
+      "end_year": 2014
+    }
+  ],
+  "linkedin": "TODO https://www.linkedin.com/in/your-handle/",
+  "website": "",
+  "work_authorization": "TODO e.g. 'US Citizen / Authorized to work in the US'",
+  "requires_sponsorship": "TODO yes|no",
+  "earliest_start_date": "TODO e.g. 'Two weeks from offer'",
+  "self_identification": {
+    "_note": "Answered honestly on voluntary EEO/self-ID sections. Use 'Decline to answer' for any you prefer not to disclose.",
+    "gender": "TODO",
+    "race_ethnicity": "TODO",
+    "veteran_status": "TODO",
+    "disability_status": "TODO"
+  },
+  "salary": {
+    "free_text_answer": "Open to discussion based on total compensation and scope of the role.",
+    "numeric_default_by_role": {
+      "TODO-resume-id": "TODO e.g. 150000+"
+    },
+    "rule_visible_range": "enter the HIGH end of the posted range",
+    "rule_range_selector": "TODO e.g. 140K-250K"
+  },
+  "auto_submit": false
+}

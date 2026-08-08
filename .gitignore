@@ -1,0 +1,10 @@
+# Your personal data — never commit a filled-in copy of this repo.
+# If you fork this template to store your own config, keep these ignored:
+auto_apply/resumes/*.pdf
+auto_apply/resumes/*.doc*
+
+# OS noise
+.DS_Store
+
+# Playwright MCP browser profile / artifacts (if created inside the repo)
+.playwright-mcp/

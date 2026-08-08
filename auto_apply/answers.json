@@ -1,0 +1,33 @@
+{
+  "_readme": "Pre-written answers for common application questions. Role-specific sets are keyed by resume id from resumes.json. Write these yourself in your own voice from YOUR real experience — the tool never fabricates, and it refuses to submit while any answer still says TODO. The [ADAPT PER COMPANY: ...] hint in why_this_company is intentionally kept: /auto-apply replaces it with company-specific content per application and will not submit an un-adapted version.",
+  "role_specific": {
+    "TODO-resume-id": {
+      "why_this_company": "TODO 2-4 sentences on what you look for in a company. End with: [ADAPT PER COMPANY: name their product/mission and one specific thing their team is known for.]",
+      "why_this_role": "TODO 2-4 sentences connecting your experience to this kind of role.",
+      "tell_me_about_yourself": "TODO your elevator pitch: years of experience, current role, headline achievements with numbers.",
+      "greatest_strength": "TODO one strength with a concrete example and outcome.",
+      "greatest_weakness": "TODO an honest weakness plus the counter-habit you've built.",
+      "why_are_you_leaving": "TODO a positive, honest reason for looking.",
+      "technical_highlight": "TODO your best project/initiative story with measurable results."
+    }
+  },
+  "general": {
+    "management_style": "TODO (delete any keys you don't want; add ones you see often)",
+    "conflict_resolution": "TODO",
+    "learning_approach": "TODO",
+    "diversity_inclusion": "TODO",
+    "five_year_vision": "TODO",
+    "what_makes_you_unique": "TODO",
+    "handling_failure": "TODO",
+    "staying_current": "TODO"
+  },
+  "field_aliases": {
+    "country": [
+      "USA",
+      "United States",
+      "United States of America",
+      "US"
+    ],
+    "notes": "When a form's dropdown uses a variant, match any alias above."
+  }
+}

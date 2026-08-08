@@ -1,0 +1,39 @@
+{
+  "_readme": "Job discovery config for /auto-apply. Each search runs on every enabled board. Edit keywords/locations freely; keywords should align with resume keywords in resumes.json so matches don't get skipped.",
+  "searches": [
+    {
+      "id": "primary",
+      "keywords": "TODO e.g. Senior Software Engineer",
+      "location": "United States",
+      "remote_only": true,
+      "posted_within_days": 15
+    }
+  ],
+  "boards": {
+    "linkedin": {
+      "enabled": true,
+      "url_template": "https://www.linkedin.com/jobs/search/?keywords={keywords}&location={location}",
+      "filters": {
+        "remote_only": "append &f_WT=2",
+        "posted_within_days": "append &f_TPR=r{days*86400} (e.g. 7 days -> &f_TPR=r604800)",
+        "easy_apply_only": "append &f_AL=true"
+      },
+      "easy_apply_only": false,
+      "prefer_company_site": true,
+      "notes": "Requires login (one-time; the Playwright browser profile persists). Application preference order: (1) job's own Apply button redirecting to company ATS, (2) same job found on the company's careers site, (3) LinkedIn Easy Apply as last resort. Easy Apply opens a multi-step modal — advance with Next/Review, never fabricate answers to its screening questions."
+    },
+    "indeed": {
+      "enabled": true,
+      "url_template": "https://www.indeed.com/jobs?q={keywords}&l={location}",
+      "filters": {
+        "remote_only": "use l=Remote instead of location",
+        "posted_within_days": "append &fromage={days}"
+      },
+      "notes": "Requires login for Indeed Apply. Some listings redirect to external ATS — follow the redirect and apply there. Indeed has aggressive bot detection: if a Cloudflare/CAPTCHA wall appears, hand off to the user, never attempt to bypass."
+    }
+  },
+  "limits": {
+    "max_jobs_per_search": 10,
+    "max_applications_per_run": 5
+  }
+}

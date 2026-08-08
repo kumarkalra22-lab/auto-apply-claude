@@ -1,0 +1,15 @@
+{
+  "_readme": "Each resume maps to a job family via keywords. Drop your PDF(s) in auto_apply/resumes/ and list them here. Paths may be relative to the auto_apply/ directory. The match script scores each resume against a job title; longer/more specific keywords score higher. Jobs matching NO resume are skipped entirely (no fallback) — so make keywords cover every title you actually want. Add more resumes by dropping another PDF and adding an entry.",
+  "resumes": [
+    {
+      "id": "TODO-resume-id",
+      "label": "TODO e.g. Backend Engineering",
+      "path": "resumes/TODO_Your_Resume.pdf",
+      "keywords": [
+        "TODO senior software engineer",
+        "TODO backend engineer",
+        "TODO staff engineer"
+      ]
+    }
+  ]
+}
